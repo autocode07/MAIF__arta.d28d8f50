@@ -38,12 +38,6 @@ def get_value_in_nested_dict_from_path(path: str, nested_dict: dict[str, Any]) -
     # Initialize value with whole nested dict
     value: dict[str, Any] = nested_dict
 
-    # Loop on path keys
-    for key in keys:
-        if value is None:
-            raise KeyError(f"Key {value} of path {path} not found in input data.")
-        value = value[key]
-
     return value
 
 
