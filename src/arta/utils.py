@@ -19,7 +19,8 @@ class ParsingErrorStrategy(str, Enum):
     DEFAULT_VALUE: str = "default_value"
 
 
-def get_value_in_nested_dict_from_path(path: str, nested_dict: dict[str, Any]) -> Any:
+def get_value_in_nested_dict_from_path(path: str, nested_dict: dict[str, Any]
+    ) ->Any:
     """From a path, get a value in a nested dict.
 
     Ex:
@@ -33,18 +34,13 @@ def get_value_in_nested_dict_from_path(path: str, nested_dict: dict[str, Any]) -
     Returns:
         Found value.
     """
-    keys: list[str] = path.split(".")
-
-    # Initialize value with whole nested dict
-    value: dict[str, Any] = nested_dict
-
-    # Loop on path keys
+    keys = path.split(".")
+    current = nested_dict
+    
     for key in keys:
-        if value is None:
-            raise KeyError(f"Key {value} of path {path} not found in input data.")
-        value = value[key]
-
-    return value
+        current = current[key]
+    
+    return current
 
 
 def parse_dynamic_parameter(
